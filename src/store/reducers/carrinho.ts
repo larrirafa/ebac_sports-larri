@@ -1,10 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-
-type Produto = {
-  id: number
-  nome: string
-  preco: number
-}
+import { Produto } from '../../models/Produto'
 
 type CarrinhoState = {
   itens: Produto[]
@@ -23,7 +18,7 @@ const carrinhoSlice = createSlice({
     },
     remover: (state, action: PayloadAction<number>) => {
       state.itens = state.itens.filter(
-        item => item.id !== action.payload
+        (item) => item.id !== action.payload
       )
     }
   }
